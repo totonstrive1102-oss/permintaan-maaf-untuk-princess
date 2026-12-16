@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maafin Aku Ya?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff5f7;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 22px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+    .sticker {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      margin: 0 auto 16px;
+      display: block;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: #1f2937;
+    }
+    p {
+      margin: 0 0 22px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    #btn-forgive {
+      background: #ec4899;
+      color: #ffffff;
+    }
+    #btn-forgive:hover {
+      background: #db2777;
+    }
+    #btn-no {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Ganti src dengan URL stiker pilihanmu -->
+    <img
+      id="sticker-img"
+      class="sticker"
+      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3p0YTF0b3N4c3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/3o7abKhOup0N392LPy/giphy.gif"
+      alt="Stiker permohonan maaf lucu"
+    />
+    <h1 id="title-text">Maafin aku ya, Sayang?</h1>
+    <p id="msg-text">
+      Aku janji nggak ngulangin lagi. Sebagai gantinya, kamu boleh pilih menu jajanan hari ini!
+    </p>
+
+    <div class="actions" id="action-buttons">
+      <button id="btn-forgive">Iya, dimaafin ❤️</button>
+      <button id="btn-no">Masih ngambek</button>
+    </div>
+  </div>
+
+  <script>
+    const stickerImg = document.getElementById("sticker-img");
+    const titleText = document.getElementById("title-text");
+    const msgText = document.getElementById("msg-text");
+    const btnForgive = document.getElementById("btn-forgive");
+    const btnNo = document.getElementById("btn-no");
+    const actionButtons = document.getElementById("action-buttons");
+
+    const noMessages = [
+      "Yakin masih ngambek? Lihat dulu mukaku memelas...",
+      "Kalau kamu klik ini terus, tombol maafnya makin gede lho!",
+      "Gimana kalau ditambah es kopi atau dessert favorit kamu?",
+      "Udah ya ngambeknya, nanti cantiknya berkurang 😜"
+    ];
+
+    // Ganti daftar URL stiker berikut sesuai selera kamu
+    const sadStickers = [
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3p0YTF0b3N4c3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/3o7abKhOup0N392LPy/giphy.gif",
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3p0YTF0b3N4c3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/L95W4wv8n6aK4/giphy.gif"
+    ];
+
+    const happySticker =
+      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3p0YTF0b3N4c3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/11sBLVxNs7v6WA/giphy.gif";
+
+    let noClickCount = 0;
+    let forgiveScale = 1;
+
+    btnNo.addEventListener("click", () => {
+      const idx = noClickCount % sadStickers.length;
+      stickerImg.src = sadStickers[idx];
+      msgText.textContent = noMessages[Math.min(noClickCount, noMessages.length - 1)];
+
+      noClickCount += 1;
+      forgiveScale += 0.2;
+      btnForgive.style.transform = `scale(${forgiveScale})`;
+    });
+
+    btnForgive.addEventListener("click", () => {
+      stickerImg.src = happySticker;
+      titleText.textContent = "Yeay! Makasih banyak! 🎉";
+      msgText.textContent = "Oke, kompensasi resmi berlaku. Kabarin ya mau makan apa!";
+      actionButtons.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
