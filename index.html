@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tolong Baca Ini Sebentar...</title>
+  <title>Maafin Aku Ya...</title>
   <style>
     * {
       box-sizing: border-box;
@@ -21,26 +21,7 @@
       padding: 20px;
       text-align: center;
       overflow-x: hidden;
-      transition: background 0.9s ease, color 0.6s ease;
-    }
-
-    /* Efek hujan rintik-rintik sendu */
-    .rain {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 0);
-      background-size: 22px 22px;
-      animation: rainFall 0.55s linear infinite;
-      z-index: 0;
-    }
-
-    @keyframes rainFall {
-      0% { background-position: 0 0; }
-      100% { background-position: -11px 22px; }
+      transition: background 0.8s ease, color 0.5s ease;
     }
 
     body.forgiven {
@@ -48,21 +29,15 @@
       color: #1f2937;
     }
 
-    body.forgiven .rain {
-      display: none;
-    }
-
     .card {
-      position: relative;
-      z-index: 1;
-      background: rgba(23, 33, 52, 0.94);
+      background: rgba(23, 33, 52, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      max-width: 460px;
+      max-width: 450px;
       width: 100%;
-      padding: 30px 24px;
+      padding: 28px 22px;
       border-radius: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      transition: all 0.6s ease;
+      transition: all 0.5s ease;
     }
 
     body.forgiven .card {
@@ -71,50 +46,151 @@
       box-shadow: 0 15px 35px rgba(244, 63, 94, 0.18);
     }
 
-    .sticker {
-      width: 165px;
-      height: 165px;
-      object-fit: contain;
+    /* Area foto + stiker sarung tinju */
+    .photo-stage {
+      position: relative;
+      width: 170px;
+      height: 170px;
       margin: 0 auto 14px;
-      display: block;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
-      transition: filter 0.5s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    body.forgiven .sticker {
-      filter: none;
+    .my-photo {
+      width: 156px;
+      height: 156px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 3px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.4s ease;
+    }
+
+    body.forgiven .my-photo {
+      border-color: #f43f5e;
+    }
+
+    /* Animasi getar saat terkena pukulan */
+    .photo-hit {
+      animation: photoShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      border-color: #f87171 !important;
+    }
+
+    @keyframes photoShake {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-10px, -6px) rotate(-7deg); }
+      40% { transform: translate(10px, 5px) rotate(7deg); }
+      60% { transform: translate(-8px, 4px) rotate(-5deg); }
+      80% { transform: translate(6px, -3px) rotate(4deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    /* Stiker sarung tinju yang melesat memukul */
+    .punch-glove {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 4.4rem;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(120px, -90px) scale(0.7) rotate(25deg);
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+      z-index: 3;
+    }
+
+    .punch-glove.active {
+      animation: glovePunch 0.42s ease-out forwards;
+    }
+
+    @keyframes glovePunch {
+      0% {
+        opacity: 1;
+        transform: translate(130px, -95px) scale(0.8) rotate(25deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translate(-18px, -12px) scale(1.22) rotate(-18deg);
+      }
+      80% {
+        opacity: 1;
+        transform: translate(12px, 6px) scale(1.05) rotate(-8deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(45px, -25px) scale(0.9) rotate(10deg);
+      }
+    }
+
+    /* Efek kilatan benturan di atas foto */
+    .impact-burst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.3);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fde047;
+      text-shadow: 0 2px 10px rgba(239, 68, 68, 0.9);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    .impact-burst.active {
+      animation: burstPop 0.42s ease-out forwards;
+    }
+
+    @keyframes burstPop {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.25);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -65%) scale(1.4);
+      }
+    }
+
+    .hit-counter {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    body.forgiven .hit-counter {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fda4af;
     }
 
     h1 {
-      margin: 0 0 14px;
-      font-size: 1.4rem;
+      margin: 0 0 12px;
+      font-size: 1.35rem;
       line-height: 1.35;
-      color: #f1f5f9;
-    }
-
-    body.forgiven h1 {
-      color: #be123c;
     }
 
     .story-box {
       background: rgba(11, 17, 30, 0.72);
       border-left: 3px solid #60a5fa;
-      padding: 15px 16px;
+      padding: 14px 16px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-align: left;
-      font-size: 0.93rem;
-      line-height: 1.65;
+      font-size: 0.92rem;
+      line-height: 1.6;
       color: #cbd5e1;
-      transition: all 0.5s ease;
-    }
-
-    .story-box p {
-      margin: 0 0 10px;
-    }
-
-    .story-box p:last-child {
-      margin-bottom: 0;
+      transition: all 0.4s ease;
     }
 
     body.forgiven .story-box {
@@ -125,10 +201,10 @@
 
     .plea-text {
       margin: 0 0 22px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-style: italic;
       color: #93c5fd;
-      min-height: 46px;
+      min-height: 44px;
       line-height: 1.5;
     }
 
@@ -141,7 +217,7 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       align-items: center;
     }
@@ -177,40 +253,46 @@
   </style>
 </head>
 <body>
-  <div class="rain"></div>
-
   <div class="card">
-    <!-- Ganti URL stiker di bawah dengan gambar stiker nangis/memelas lokal jika perlu -->
-    <img
-      id="sticker-img"
-      class="sticker"
-      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2x0a3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/L95W4wv8n6aK4/giphy.gif"
-      alt="Stiker sedih memelas"
-    />
+    <div class="photo-stage">
+      <!-- Ganti "foto-aku.jpg" dengan nama file foto kamu atau URL foto -->
+      <img
+        id="my-photo"
+        class="my-photo"
+        src="https://cdn.phototourl.com/anon/2026-12-16-09ca1418-530d-45c3-b422-344fc9436cbd.jpg"
+        alt="Foto aku yang lagi minta maaf"
+      />
 
-    <h1 id="title-text">Maaf Soal Akun Instagram Kedua Itu, [Nama Panggilan Dia]...</h1>
+      <!-- Stiker tangan dengan sarung tinju: pakai emoji 🥊 atau ganti jadi <img> stiker PNG transparan -->
+      <div id="punch-glove" class="punch-glove" aria-hidden="true">🥊</div>
+
+      <!-- Efek benturan -->
+      <div id="impact-burst" class="impact-burst" aria-hidden="true">DUAGH! 💥</div>
+    </div>
+
+    <div class="hit-counter" id="hit-counter">Belum ada pukulan (0x)</div>
+
+    <h1 id="title-text">Maaf Soal Akun IG Kedua Itu, [Nama Panggilan Dia]...</h1>
 
     <div class="story-box" id="story-text">
-      <p>
-        Aku bener-bener minta maaf karena nggak kasih tahu kamu soal akun IG keduaku dari awal. Aku ngerti banget kenapa kamu jadi curiga dan kepikiran macam-macam.
-      </p>
-      <p>
-        Tapi demi apa pun, <strong>nggak ada cewek lain sama sekali</strong> di sana maupun di hidupku. Cuma kamu satu-satunya yang aku punya dan aku sayang. Aku salah karena kurang terbuka sampai bikin kamu overthinking kayak gini.
-      </p>
+      Aku minta maaf karena nggak cerita soal akun IG keduaku dari awal. Demi apa pun, <strong>nggak ada cewek lain</strong>—cuma kamu satu-satunya yang aku punya. Aku nyesel banget bikin kamu kepikiran dan kecewa.
     </div>
 
     <p class="plea-text" id="plea-text">
-      Rasanya sesek banget lihat kamu kecewa dan nggak percaya sama aku...
+      Aduh... jangan dipukul terus dong, aku udah nyesel banget nih 🥺
     </p>
 
     <div class="actions" id="action-buttons">
-      <button id="btn-forgive">Iya, Aku Percaya & Maafin 🤍</button>
-      <button id="btn-no">Masih Kecewa 😢</button>
+      <button id="btn-forgive">Iya, Aku Maafin 🤍</button>
+      <button id="btn-no">Masih Kecewa 🥊</button>
     </div>
   </div>
 
   <script>
-    const stickerImg = document.getElementById("sticker-img");
+    const myPhoto = document.getElementById("my-photo");
+    const punchGlove = document.getElementById("punch-glove");
+    const impactBurst = document.getElementById("impact-burst");
+    const hitCounter = document.getElementById("hit-counter");
     const titleText = document.getElementById("title-text");
     const storyText = document.getElementById("story-text");
     const pleaText = document.getElementById("plea-text");
@@ -218,51 +300,57 @@
     const btnNo = document.getElementById("btn-no");
     const actionButtons = document.getElementById("action-buttons");
 
-    // Pesan rayuan makin melow setiap kali tombol "Masih Kecewa" diklik
-    const sadPleas = [
-      "Kalau kamu mau cek isi akun IG keduaku sekarang juga, aku kasih login-nya. Nggak ada yang aku tutupin...",
-      "Sumpah cuma kamu satu-satunya cewek di hatiku, nggak ada yang lain...",
-      "Sepi banget rasanya kalau kamu marah dan diemin aku kayak gini. Maafin aku ya?",
-      "Aku janji ke depannya bakal selalu terbuka soal hal sekecil apa pun biar kamu nggak overthinking lagi...",
-      "Lihat tombol maafnya udah segede ini, hatiku juga udah nungguin kamu luluh... 🥺"
+    const hitMessages = [
+      "Aduh! Kena pipi... beneran cuma kamu satu-satunya kok!",
+      "Waduh, makin pusing nih... aku janji bakal terbuka soal apa pun!",
+      "Ampun sayang, akun IG kedua itu beneran nggak ada cewek lain!",
+      "Kalau kamu terus klik ini, fotoku bisa penyok beneran... maafin ya?",
+      "Udah ya pukulan-pukulannya, tombol maafnya udah gede banget tuh 🥺"
     ];
 
-    // Daftar stiker nangis / sedih bergantian
-    const sadStickers = [
-      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2x0a3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/L95W4wv8n6aK4/giphy.gif",
-      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3p0YTF0b3N4c3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/3o7abKhOup0N392LPy/giphy.gif",
-      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2x0a3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/d2lcHJTG5Tscg/giphy.gif"
-    ];
-
-    const happySticker =
-      "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3p0YTF0b3N4c3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0Z3Z0/11sBLVxNs7v6WA/giphy.gif";
-
-    let noClickCount = 0;
+    let hitCount = 0;
     let forgiveScale = 1;
     let noScale = 1;
 
+    function triggerPunchAnimation() {
+      // Reset kelas animasi agar bisa diputar ulang tiap kali diklik
+      punchGlove.classList.remove("active");
+      impactBurst.classList.remove("active");
+      myPhoto.classList.remove("photo-hit");
+
+      void punchGlove.offsetWidth; // paksa reflow browser
+
+      punchGlove.classList.add("active");
+      impactBurst.classList.add("active");
+      myPhoto.classList.add("photo-hit");
+    }
+
     btnNo.addEventListener("click", () => {
-      const idx = noClickCount % sadStickers.length;
-      stickerImg.src = sadStickers[idx];
+      hitCount += 1;
+      triggerPunchAnimation();
 
-      pleaText.textContent = sadPleas[Math.min(noClickCount, sadPleas.length - 1)];
+      hitCounter.textContent = `Kena pukul sarung tinju: ${hitCount}x`;
+      pleaText.textContent = hitMessages[Math.min(hitCount - 1, hitMessages.length - 1)];
 
-      noClickCount += 1;
-      forgiveScale += 0.22;
+      forgiveScale += 0.2;
       noScale = Math.max(0.55, noScale - 0.1);
 
       btnForgive.style.transform = `scale(${forgiveScale})`;
       btnNo.style.transform = `scale(${noScale})`;
-      btnNo.style.opacity = Math.max(0.4, 1 - noClickCount * 0.12);
+      btnNo.style.opacity = Math.max(0.4, 1 - hitCount * 0.12);
     });
 
     btnForgive.addEventListener("click", () => {
       document.body.classList.add("forgiven");
-      stickerImg.src = happySticker;
-      titleText.textContent = "Makasih Banyak Udah Percaya & Maafin Aku ❤️";
+      punchGlove.classList.remove("active");
+      impactBurst.classList.remove("active");
+      myPhoto.classList.remove("photo-hit");
+
+      hitCounter.textContent = "Gencatan senjata tercapai! ❤️";
+      titleText.textContent = "Yeay! Makasih Udah Percaya & Maafin Aku!";
       storyText.innerHTML =
-        "<p>Lega banget rasanya... Aku janji bakal selalu jujur dan terbuka sama kamu. Nanti kita ketemu ya, aku traktir <strong>[makanan/minuman favorit dia]</strong> sebagai tanda minta maaf.</p>";
-      pleaText.textContent = "Cuma kamu satu-satunya. Sayang kamu banyak-banyak! 🥰";
+        "Selamat, mukaku udah nggak jadi sasaran tinju lagi! Janji bakal selalu jujur dan terbuka sama kamu. Nanti aku traktir <strong>[makanan/minuman favorit dia]</strong> ya!";
+      pleaText.textContent = "Cuma kamu satu-satunya di hatiku. Sayang kamu! 🥰";
       actionButtons.classList.add("hidden");
     });
   </script>
