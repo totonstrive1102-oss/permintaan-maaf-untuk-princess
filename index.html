@@ -254,16 +254,17 @@
       <img
         id="my-photo"
         class="my-photo"
-        src="https://cdn.phototourl.com/anon/2026-12-17-8a9d40e2-3891-4e86-874f-7469f28f62d4.jpg"
+        src="foto-1.jpg"
         alt="Foto aku"
       />
       <div id="punch-glove" class="punch-glove" aria-hidden="true">🥊</div>
+      <div id="pile-of-poo" class="pile-of-poo" aria-hidden="true">💩</div>
       <div id="impact-burst" class="impact-burst" aria-hidden="true">DUAGH! 💥</div>
     </div>
 
     <div class="hit-counter" id="hit-counter">Belum ada pukulan (0x)</div>
 
-    <h1 id="title-text">Maaf Soal Akun IG Kedua Itu, [Nama Panggilan Dia]...</h1>
+    <h1 id="title-text">Maaf Soal Akun IG Kedua Itu, princess...</h1>
 
     <div class="story-box" id="story-text">
       Aku minta maaf karena nggak cerita soal akun IG keduaku dari awal. Demi apa pun, <strong>nggak ada cewek lain</strong>—cuma kamu satu-satunya yang aku punya. Aku nyesel banget bikin kamu kepikiran dan kecewa.
@@ -281,7 +282,6 @@
 
   <script>
     // === KONFIGURASI NOTIFIKASI EMAIL (FORMSPREE) ===
-    // Ganti dengan URL endpoint form kamu, contoh: "https://formspree.io/f/abcdwxyz"
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpblnzn";
     let notifSent = false;
 
@@ -296,7 +296,7 @@
     const btnNo = document.getElementById("btn-no");
     const actionButtons = document.getElementById("action-buttons");
 
-    const photos = ["https://cdn.phototourl.com/anon/2026-12-17-db1a2f89-ad42-451c-a58c-7c953d42ded4.jpg", "https://cdn.phototourl.com/anon/2026-12-17-78a1937e-95f0-4f59-bf87-4ac1825a36f3.jpg"];
+    const photos = ["foto-1.jpg", "foto-2.jpg"];
     let currentPhotoIndex = 0;
 
     const hitMessages = [
@@ -313,8 +313,8 @@
 
     function sendEmailNotification(totalHits) {
       if (notifSent) return;
-      if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT === "https://formspree.io/f/mqpblnzn") {
-        console.warn("https://formspree.io/f/mqpblnzn");
+      if (!FORMSPREE_ENDPOINT) {
+        console.warn("Endpoint Formspree belum diisi.");
         return;
       }
 
@@ -385,8 +385,8 @@
       hitCounter.textContent = "Gencatan senjata tercapai! ❤️";
       titleText.textContent = "Yeay! Makasih Udah Percaya & Maafin Aku!";
       storyText.innerHTML =
-        "Selamat, fotoku aman dari tinju lagi! Janji bakal selalu jujur dan terbuka sama kamu. Nanti aku traktir <strong>[makanan/minuman favorit dia]</strong> ya!";
-      pleaText.textContent = "Cuma kamu satu-satunya di hatiku. Sayang kamu! 🥰";
+        " Janji bakal selalu jujur dan terbuka sama kamu. Nanti aku traktir <strong>[makanan/minuman favorit dia]</strong> ya!";
+      pleaText.textContent = "Cuma kamu satu-satunya di hatiku. Sayang kamu banyak banyak! 🥰";
       actionButtons.classList.add("hidden");
 
       sendEmailNotification(hitCount);
